@@ -20,9 +20,6 @@ mongoose
   .catch(() => console.log("Error During DB connection"));
 
 // API Call
-app.get("/ayush", (req, res) => {
-  res.send("Backend is running fine");
-});
 
 app.use("/api/coders", require("./routes/coders.router"));
 

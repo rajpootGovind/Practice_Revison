@@ -1,6 +1,6 @@
 const codersModel = require("../model/coders.model");
 
-const createCoder = async (req, res) => {
+exports.createCoder = async (req, res) => {
   try {
     const { name, email, techStack, jobType } = req.body;
     console.log("Req.body ---->", req.body);
@@ -29,4 +29,14 @@ const createCoder = async (req, res) => {
   }
 };
 
-module.exports = createCoder;
+exports.getCoders = async (req, res) => {
+  try {
+    const response = await codersModel.find();
+    res.status(200).json(response);
+  } catch (err) {
+    console.log("Error during fetching", err);
+    res.status(404).send({
+      messsage: "Error during fetching the coders.",
+    });
+  }
+};
